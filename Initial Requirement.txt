@@ -1,0 +1,49 @@
+Need to develop a clean modular financial accounting web app solution for a foundry business in India. 
+
+The core business activity of the foundry involves in heat treating and metal finishing.
+
+Following steps are involved in its core activity normally :
+
+1.The company receives metals for job orders with a Delivery Challan (DC) from customer normally. The details captured hear would be 
+
+a) lenght , height and diameter of the metal received
+b) Material Type EN-8 , EN25 etc
+c) Rquired hardness - usually specified as a range 30 - 35 HPC
+d) total weight of the metal received
+e) Quantity received (Count)
+
+The customer DC would have the other header details like the customer name , address, GSTIN, Date, Serial Number which would be normally signed by an authorized signatory from the customer side. Similarly while receiving also someone has to sign from the company end to acknowledge the condition of the material received.
+
+2. When such job orders without a DC then a work order would be prepared from the company end to accept and track the progress of this order.
+ 
+3. After receiving the material from customer a Work In Progress Tag (WIP Tag) card would be prepared and capture the following details :
+Serial No , Date, Customer DC No, Customer DC date, Part Name, Part number , Quantity (in Nos),Surface Hardness Required , Core hardness required, PC Number,
+Visual Inspection status, Material name , Process, Quantity in Kgs, Case depth /Compunt Layer Req, Drawing reference (if any available), Customer's standard, Due date, Next Process / Department , Updated by , remarks and specific shape of the material received like round , square or rectagle represented pictorially and ticked by the person updating this card. the reverse of this card captures detilas of the date, process , reference , hardness observed , remarks and signature captured to track after completion of each step in the overall job order process. A bar code to be generated for each WIP tag created will later allow the user to track the status of this card just by scanning the bar code.
+
+4. There a are multiple processes happening in the foundry. There are approximately 10 different processes like case hardening, through hardening etc., which can happen and the particular process to be treated for is decided based on the metal type. Each such process has a separate process form which is used internally to track the progress at each stage.
+
+5. A report named Metallurgical test report is prepared finally by the company to give an overview of the entire job process taken up for a particular DC , work order and would capture the following details in it - Cusotmer name, Date completed,coponent name, part number, customer dc reference, process, MTR number, charge number, quantity,material,surface/core/case depth , required hardness , observed hardness, multiple sample hardness (max 10), inspector name and approver name.
+
+6. Once all the above steps are complete a company DC would be prepared to despatch on completion of a customer job order initiated via customer DC or company work order. This would capture the details like description , quantity and reference to customer dc number, quantity and mentioning the type of work done.
+
+7. Based on the work taken up by the company should be able to follow up and track payments received for each work taken up for each customer.
+
+This solution should have the following :
+
+1. Have billing , inventory tracking feature integrated into the accounting solution.
+2. This should support preparing accounts vouchers and bill-wise settlement, preparing tax invoice ,credit note etc.,
+
+3. Key features and structure the system should follow :
+
+ a)Three golden rules of accounting:
+
+i)Personal Account: Debit the receiver, Credit the giver.
+ii)Real Account: Debit what comes in, Credit what goes out.
+iii)Nominal Account: Debit all expenses and losses, Credit all incomes and gains.
+
+  b) Components: Involves recording transactions in journals, posting to ledgers, and creating a trial balance to verify arithmetical accuracy.
+
+Follow the overall backend db design strictly in attached document named "Accounts_Year_End_Design_Guide".
+
+The technical stack for the solution should be React.js , Nextjs. Node.js , Tailwind.css and MySQL community edition for database.
+

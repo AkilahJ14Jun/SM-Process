@@ -1,0 +1,26 @@
+architectureDiagram
+    title Modular Foundry Accounting System Architecture
+
+    Frontend
+      react((React.js / Next.js))
+        |
+        |
+        v
+    -----------------------------------------------------------------
+    |                                                               |
+    v                                                               v
+API Gateway <-----> Authentication <-----> Business Logic Layer
+    |                   |                                |
+    +-------------------+                                |
+    |                   |                                v
+    v                   v                                |
+Data Access Layer <----> MySQL Database <--------------+
+    |                   |                                |
+    +-------------------+                                |
+    |                   |                                |
+    v                   v                                |
+  (Repository Patterns) <-----------------------------+
+    |
+    +-------------------+
+    |   Error Handling |
+    +-------------------+

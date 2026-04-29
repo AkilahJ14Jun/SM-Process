@@ -1,0 +1,103 @@
+erDiagram
+    DeliveryChallan ||--o{ ReceivedMaterial : "Has many"
+    DeliveryChallan {
+        id
+        customer_id
+        dc_number
+        date_received
+        reference
+        status
+    }
+    ReceivedMaterial {
+        id
+        dc_id
+        length
+        height
+        diameter
+        material_type
+        shape
+        total_weight
+        quantity
+        shape_type  // Enum: round, square, rectangle
+        process_steps : 0..*
+    }
+    ProcessStep {
+        id
+        material_id
+        step_name
+        date_completed
+        process_type
+        hardness_observed
+        remarks
+        completed_by
+        signature
+        next_step_allowed : boolean
+    }
+    WorkOrder {
+        id
+        customer_id
+        material
+        quantity
+        created_at
+        dc_id : null
+        status
+    }
+    WIPTag {
+        id
+        material_id
+        created_at
+        current_step : ProcessStep
+    }
+    MetallurgicalTestReport {
+        id
+        material_id
+        inspector_id
+        hardness_readings : {0..10}
+        approved_by
+        approval_date
+        status
+    }
+    CompanyDeliveryChallan {
+        id
+        job_order_id
+        dispatched_quantity
+        dispatched_date
+        remarks
+        status
+    }
+    Invoice {
+        id
+        dc_id : null
+        company_dc_id : null
+        amount
+        tax
+        total
+        status
+        issued_by
+        issued_at
+    }
+    CreditNote {
+        id
+        invoice_id
+        reason
+        amount
+        issued_at
+    }
+    Voucher {
+        id
+        type
+        amount
+        account_id
+        posted_by
+        posted_at
+    }
+
+    ReceivedMaterial ||--o{ ProcessStep : "Each step links to one"
+    ReceivedMaterial ||--o{ MetallurgicalTestReport : "One per material"
+    WorkOrder ||--o{ ReceivedMaterial : "One or more materials per work order"
+    WorkOrder ||--o{ CompanyDeliveryChallan : "One or more"
+    CompanyDeliveryChallan ||--o{ Invoice : "One or more"
+    Invoice ||-- CompanyDeliveryChallan : "Linked to dispatch"
+    Invoice ||-- CreditNote : "Original for credit"
+    Voucher ||--o{ Invoice : "For settlement"
+    Voucher ||--o{ CreditNote : "For credit reversal"
